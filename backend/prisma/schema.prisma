@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Show {
+  id          String     @id @default(cuid())
+  title       String
+  description String?
+  posterPath  String?
+  tmdbId      Int?       @unique
+  type        ShowType   @default(TV_SHOW)
+  status      ShowStatus @default(WATCHING)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  episodes Episode[]
+  progress UserProgress[]
+
+  @@map("shows")
+}
+
+model Episode {
+  id            String    @id @default(cuid())
+  title         String
+  episodeNumber Int
+  seasonNumber  Int
+  description   String?
+  airDate       DateTime?
+  tmdbId        Int?      @unique
+  showId        String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  show     Show           @relation(fields: [showId], references: [id], onDelete: Cascade)
+  progress UserProgress[]
+
+  @@unique([showId, seasonNumber, episodeNumber])
+  @@map("episodes")
+}
+
+model UserProgress {
+  id        String    @id @default(cuid())
+  showId    String
+  episodeId String?
+  watched   Boolean   @default(false)
+  watchedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  show    Show     @relation(fields: [showId], references: [id], onDelete: Cascade)
+  episode Episode? @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@unique([showId, episodeId])
+  @@map("user_progress")
+}
+
+enum ShowType {
+  TV_SHOW
+  MOVIE
+}
+
+enum ShowStatus {
+  WATCHING
+  COMPLETED
+  DROPPED
+  PLAN_TO_WATCH
+}
