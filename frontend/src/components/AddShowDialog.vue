@@ -177,13 +177,13 @@ const manualFormValid = ref(false)
 const manualShow = ref<ManualShow>({
   title: '',
   totalEpisodes: 0,
-  status: 'plan-to-watch',
+  status: 'plan_to_watch',
   image: '',
   rating: 0
 })
 
 const statusOptions = [
-  { title: 'Plan to Watch', value: 'plan-to-watch' },
+  { title: 'Plan to Watch', value: 'plan_to_watch' },
   { title: 'Watching', value: 'watching' },
   { title: 'Completed', value: 'completed' },
   { title: 'Dropped', value: 'dropped' }
@@ -242,7 +242,7 @@ const selectShow = async (show: SearchResult) => {
     const transformedShow = {
       id: newShow.id,
       title: newShow.title,
-      status: newShow.status?.toLowerCase().replace('_', '-') || 'plan-to-watch',
+      status: newShow.status?.toLowerCase().replace('_', '-') || 'plan_to_watch',
       progress: 0,
       totalEpisodes: 0,
       image: newShow.posterPath ? tmdbService.getImageUrl(newShow.posterPath) : '',
@@ -273,7 +273,7 @@ const addManualShow = async () => {
     const transformedShow = {
       id: newShow.id,
       title: newShow.title,
-      status: newShow.status?.toLowerCase().replace('_', '-') || 'plan-to-watch',
+      status: newShow.status?.toLowerCase().replace('_', '-') || 'plan_to_watch',
       progress: 0,
       totalEpisodes: manualShow.value.totalEpisodes || 0,
       image: newShow.posterPath ? tmdbService.getImageUrl(newShow.posterPath) : '',
@@ -298,7 +298,7 @@ const closeDialog = () => {
   manualShow.value = {
     title: '',
     totalEpisodes: 0,
-    status: 'plan-to-watch',
+    status: 'plan_to_watch',
     image: '',
     rating: 0
   }

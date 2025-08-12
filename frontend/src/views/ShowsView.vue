@@ -149,7 +149,7 @@ const sortBy = ref('title')
 const statusOptions = [
   { title: 'Watching', value: 'watching' },
   { title: 'Completed', value: 'completed' },
-  { title: 'Plan to Watch', value: 'plan-to-watch' },
+  { title: 'Plan to Watch', value: 'plan_to_watch' },
   { title: 'Dropped', value: 'dropped' }
 ]
 

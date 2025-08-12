@@ -279,7 +279,7 @@ const getStatusColor = (status: string) => {
       return 'blue'
     case 'completed':
       return 'green'
-    case 'plan-to-watch':
+    case 'plan_to_watch':
       return 'orange'
     case 'dropped':
       return 'red'
@@ -294,7 +294,7 @@ const getStatusLabel = (status: string) => {
       return 'Watching'
     case 'completed':
       return 'Completed'
-    case 'plan-to-watch':
+    case 'plan_to_watch':
       return 'Plan to Watch'
     case 'dropped':
       return 'Dropped'

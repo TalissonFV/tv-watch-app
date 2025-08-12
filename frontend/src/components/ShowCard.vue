@@ -134,7 +134,7 @@ const getStatusColor = (status: string) => {
       return 'blue'
     case 'completed':
       return 'green'
-    case 'plan-to-watch':
+    case 'plan_to_watch':
       return 'orange'
     case 'dropped':
       return 'red'
@@ -149,7 +149,7 @@ const getStatusLabel = (status: string) => {
       return 'Watching'
     case 'completed':
       return 'Completed'
-    case 'plan-to-watch':
+    case 'plan_to_watch':
       return 'Plan to Watch'
     case 'dropped':
       return 'Dropped'
@@ -177,7 +177,7 @@ const formatDate = (dateString: string) => {
 
 const changeStatus = () => {
   // This would typically open a status selection dialog
-  const statuses = ['watching', 'completed', 'plan-to-watch', 'dropped']
+  const statuses = ['watching', 'completed', 'plan_to_watch', 'dropped']
   const currentIndex = statuses.indexOf(props.show.status)
   const nextStatus = statuses[(currentIndex + 1) % statuses.length]
   emit('status-change', props.show.id, nextStatus)
